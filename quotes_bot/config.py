@@ -1,1 +1,7 @@
-BOT_TOKEN = "584556975:AAE3EtjC9z0sUjo_41PPFZygQSQkHD0Gmy4"
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BOT_TOKEN = os.environ["BOT_TOKEN"]
