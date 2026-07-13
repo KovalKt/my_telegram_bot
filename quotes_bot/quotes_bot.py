@@ -31,13 +31,16 @@ def main():
     dp.add_handler(CommandHandler("start", start))
     dp.add_handler(CommandHandler("quote", quote))
 
-    # add handlers
-    updater.start_webhook(
-        listen="0.0.0.0",
-        port=PORT,
-        url_path=token
-    )
-    updater.bot.set_webhook("https://aqueous-ridge-88309.herokuapp.com/" + token)
+    if os.environ.get('POLLING'):
+        # Local dev mode: no public URL needed
+        updater.start_polling()
+    else:
+        updater.start_webhook(
+            listen="0.0.0.0",
+            port=PORT,
+            url_path=token
+        )
+        updater.bot.set_webhook("https://aqueous-ridge-88309.herokuapp.com/" + token)
 
     updater.idle()
 
